@@ -31,8 +31,8 @@ jobs:
           cache: true
 
       - name: Fetch packages
-        # NOTE: no manual `pod install` — `flutter build ios` generates
-        # ios/Flutter/Generated.xcconfig and runs CocoaPods itself.
+        # NOTE: no Podfile / manual `pod install` — current Flutter resolves
+        # all iOS plugins via Swift Package Manager during `flutter build ios`.
         run: flutter pub get
 
       - name: Build iOS (unsigned, device)

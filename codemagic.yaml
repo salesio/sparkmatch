@@ -14,10 +14,11 @@ workflows:
       - name: Get Flutter packages
         script: |
           flutter pub get
-      # NOTE: do NOT run `pod install` manually here. On current Flutter,
-      # ios/Flutter/Generated.xcconfig is produced during the build, and
-      # `flutter build ios` runs CocoaPods itself. A manual pod install
-      # step fails with "Generated.xcconfig must exist".
+      # NOTE: no Podfile / manual `pod install` on current Flutter — all
+      # plugins resolve via Swift Package Manager inside `flutter build ios`.
+      # A Podfile here breaks the build ("sandbox is not in sync with
+      # the Podfile.lock"); a manual pod install without one fails with
+      # "Generated.xcconfig must exist".
       - name: Build iOS (unsigned, device)
         script: |
           flutter build ios --release --no-codesign
