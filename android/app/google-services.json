@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "9363680432",
+    "project_id": "da-match-cplp",
+    "storage_bucket": "da-match-cplp.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:9363680432:android:5eec2ee13a6b1762ff9f75",
+        "android_client_info": {
+          "package_name": "com.damatch.da_match"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "9363680432-t90agj43g1oanghtdobkugimltske5bq.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.damatch.da_match",
+            "certificate_hash": "c3bcbe75288e6a8240330966d0f9b35bae05ce78"
+          }
+        },
+        {
+          "client_id": "9363680432-leaci7t7klk0204840r8gkdi03m2d3o6.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAMMobGILS4ZMlrwHufBI6eu359BSrxF04"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "9363680432-leaci7t7klk0204840r8gkdi03m2d3o6.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

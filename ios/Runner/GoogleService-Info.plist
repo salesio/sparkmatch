@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- TODO: replace this placeholder with the real GoogleService-Info.plist
+     downloaded from Firebase Console (project da-match-cplp) after adding
+     an iOS app with bundle ID com.sparkmatch.app. Until then Firebase init
+     fails cleanly (caught in main.dart) and the UI smoke-tests offline. -->
+<plist version="1.0">
+<dict>
+	<key>API_KEY</key>
+	<string>AIzaSyBbvanl1Z3SVMMXcGssHYeB-KfhBpnHXQ</string>
+	<key>GCM_SENDER_ID</key>
+	<string>9363680432</string>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:9363680432:ios:0000000000000000000000</string>
+	<key>PROJECT_ID</key>
+	<string>da-match-cplp</string>
+	<key>STORAGE_BUCKET</key>
+	<string>da-match-cplp.firebasestorage.app</string>
+</dict>
+</plist>

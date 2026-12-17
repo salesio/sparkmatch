@@ -1,0 +1,163 @@
+# -*- coding: utf-8 -*-
+import sys
+sys.stdout.reconfigure(encoding='utf-8')
+
+stepper_keys = {
+    'popular_regions': {
+        'en': 'Popular & Nearby Regions:',
+        'pt': 'Regiões Populares & Próximas:',
+        'fr': 'Régions populaires et proches :',
+        'es': 'Regiones populares y cercanas:',
+        'zu': 'Izifunda ezidumile neziseduze:',
+        'xh': 'Imimandla eyaziwayo nekufuphi:',
+        'af': 'Gewilde en nabygeleë streke:',
+        'sn': 'Matunhu anozivikanwa nepedyo:',
+        'sw': 'Mikoa Maarufu na ya Karibu:',
+        'zh': '热门及邻近地区：',
+    },
+    'profile_photos': {
+        'en': 'Profile Photos (At least 1 photo):',
+        'pt': 'Fotos de Perfil (Pelo menos 1 foto):',
+        'fr': 'Photos de profil (Au moins 1 photo) :',
+        'es': 'Fotos de perfil (Al menos 1 foto):',
+        'zu': 'Izithombe zephrofayili (Okungenani isithombe esingu-1):',
+        'xh': 'Iifoto zeprofayili (Ubuncinane ifoto enye):',
+        'af': "Profielfoto's (Minstens 1 foto):",
+        'sn': 'Mifananidzo yePurofayiri (Kana mufananidzo mumwe chete):',
+        'sw': 'Picha za Wasifu (Angalau picha 1):',
+        'zh': '个人资料照片（至少 1 张）：',
+    },
+    'complete_profile': {
+        'en': 'Complete Profile & Start Matching 🚀',
+        'pt': 'Concluir Perfil & Começar Conexões 🚀',
+        'fr': 'Compléter le profil et commencer les rencontres 🚀',
+        'es': 'Completar perfil y empezar a conectar 🚀',
+        'zu': 'Qedela Iphrofayili & Qala Ukufanisa 🚀',
+        'xh': 'Gqibezela Iprofayili & Qala Ukudibanisa 🚀',
+        'af': 'Voltooi Profiel & Begin Pasmaats Vind 🚀',
+        'sn': 'Pedza Purofayiri & Tanga Kuwana Vadiwa 🚀',
+        'sw': 'Kamilisha Wasifu & Anza Kupata Watu 🚀',
+        'zh': '完成个人资料并开始匹配 🚀',
+    },
+    'upload_photo': {
+        'en': 'Upload',
+        'pt': 'Carregar',
+        'fr': 'Téléverser',
+        'es': 'Subir',
+        'zu': 'Layisha',
+        'xh': 'Layisha',
+        'af': 'Laai op',
+        'sn': 'Isa Mufananidzo',
+        'sw': 'Pakia',
+        'zh': '上传',
+    },
+    'age_requirement_error': {
+        'en': 'You must be at least 18 years old to join SparkMatch.',
+        'pt': 'Deves ter pelo menos 18 anos para te juntares ao SparkMatch.',
+        'fr': 'Vous devez avoir au moins 18 ans pour rejoindre SparkMatch.',
+        'es': 'Debes tener al menos 18 años para unirte a SparkMatch.',
+        'zu': 'Kufanele ube neminyaka okungenani engu-18 ubudala ukuze ujoyine i-SparkMatch.',
+        'xh': 'Kufuneka ube neminyaka eyi-18 ubuncinane ukuze ujoyine iSparkMatch.',
+        'af': 'Jy moet minstens 18 jaar oud wees om by SparkMatch aan te sluit.',
+        'sn': 'Unofanira kunge uine makore 18 zvichikwira kuti upinde muSparkMatch.',
+        'sw': 'Lazima uwe na umri wa angalau miaka 18 ili kujiunga na SparkMatch.',
+        'zh': '您必须年满 18 岁才能加入 SparkMatch。',
+    },
+    'enter_name_error': {
+        'en': 'Please enter your name.',
+        'pt': 'Por favor introduz o teu nome.',
+        'fr': 'Veuillez saisir votre nom.',
+        'es': 'Por favor introduce tu nombre.',
+        'zu': 'Sicela ufake igama lakho.',
+        'xh': 'Nceda ufake igama lakho.',
+        'af': 'Voer asseblief jou naam in.',
+        'sn': 'Isa zita rako.',
+        'sw': 'Tafadhali weka jina lako.',
+        'zh': '请输入您的姓名。',
+    },
+    'i_have_confirmed': {
+        'en': 'I Have Confirmed 🚀',
+        'pt': 'Já Confirmei 🚀',
+        'fr': "J'ai confirmé 🚀",
+        'es': 'Ya he confirmado 🚀',
+        'zu': 'Sengiqinisekisile 🚀',
+        'xh': 'Sendiqinisekisile 🚀',
+        'af': 'Ek het bevestig 🚀',
+        'sn': 'Ndasimbisa 🚀',
+        'sw': 'Nimeshathibitisha 🚀',
+        'zh': '我已确认 🚀',
+    },
+    'resend_email': {
+        'en': 'Resend Email',
+        'pt': 'Reenviar E-mail',
+        'fr': "Renvoyer l'e-mail",
+        'es': 'Reenviar correo',
+        'zu': 'Phinda uthumele i-imeyili',
+        'xh': 'Phinda uthumele i-imeyile',
+        'af': 'Herstuur E-pos',
+        'sn': 'Tumira zvakare Email',
+        'sw': 'Tuma Barua Pepe Tena',
+        'zh': '重新发送邮件',
+    },
+    'email_verification_title': {
+        'en': 'Email Verification 📧',
+        'pt': 'Verificação de E-mail 📧',
+        'fr': "Vérification de l'e-mail 📧",
+        'es': 'Verificación de correo 📧',
+        'zu': 'Ukuqinisekiswa Kwe-imeyili 📧',
+        'xh': 'Ukuqinisekiswa Kwe-imeyile 📧',
+        'af': 'E-pos Verifikasie 📧',
+        'sn': 'Kusimbisa Email 📧',
+        'sw': 'Uthibitishaji wa Barua Pepe 📧',
+        'zh': '电子邮箱验证 📧',
+    },
+    'email_verification_instructions': {
+        'en': 'We sent an official verification link to your email inbox.\\n\\n1. Open your email app (Inbox or Spam).\\n2. Tap the confirmation link sent by SparkMatch.\\n3. Return here and tap "I Have Confirmed".',
+        'pt': 'Enviámos uma ligação de verificação oficial para a tua caixa de correio.\\n\\n1. Abre o teu e-mail (Entrada ou Spam).\\n2. Clica no link de confirmação do SparkMatch.\\n3. Volta aqui e clica em "Já Confirmei".',
+        'fr': "Nous avons envoyé un lien de confirmation à votre boîte de réception.\\n\\n1. Ouvrez vos e-mails (Boîte ou Spam).\\n2. Cliquez sur le lien envoyé par SparkMatch.\\n3. Revenez ici et cliquez sur \"J'ai confirmé\".",
+        'es': 'Hemos enviado un enlace de confirmación a tu correo.\\n\\n1. Abre tu correo (Entrada o Spam).\\n2. Pulsa en el enlace enviado por SparkMatch.\\n3. Vuelve aquí y pulsa en "Ya he confirmado".',
+        'zu': 'Sithumele isixhumanisi sokuqinisekisa ku-imeyili yakho.\\n\\n1. Vula i-imeyili yakho.\\n2. Chofoza isixhumanisi se-SparkMatch.\\n3. Buyela lapha bese uchofoza "Sengiqinisekisile".',
+        'xh': 'Sithumele ikhonkco lokuqinisekisa kwi-imeyile yakho.\\n\\n1. Vula i-imeyile yakho.\\n2. Cofa ikhonkco leSparkMatch.\\n3. Buyela apha uze ucofe "Sendiqinisekisile".',
+        'af': 'Ons het ń amptelike verifikasieskakel na jou e-posbus gestuur.\\n\\n1. Maak jou e-pos oop.\\n2. Tik op die bevestigingskakel van SparkMatch.\\n3. Kom terug hierheen en tik "Ek het bevestig".',
+        'sn': 'Tatumira link yekusimbisa kune email yako.\\n\\n1. Vhura email yako.\\n2. Dzvanya link yeSparkMatch.\\n3. Dzokera pano wodzvanya "Ndasimbisa".',
+        'sw': 'Tumetuma kiungo cha uthibitishaji kwenye barua pepe yako.\\n\\n1. Fungua barua pepe yako.\\n2. Bonyeza kiungo kilichotumwa na SparkMatch.\\n3. Rudi hapa na ubonyeze "Nimeshathibitisha".',
+        'zh': '我们已向您的电子邮箱发送了官方验证链接。\\n\\n1. 打开您的邮箱（收件箱或垃圾箱）。\\n2. 点击 SparkMatch 发送的确认链接。\\n3. 返回此处并点击“我已确认”。',
+    },
+    'email_not_confirmed': {
+        'en': 'Email not confirmed yet. Please tap the link sent to your inbox.',
+        'pt': 'E-mail ainda não confirmado. Clica no link enviado para a tua caixa de correio.',
+        'fr': 'E-mail non encore confirmé. Veuillez cliquer sur le lien reçu.',
+        'es': 'Correo aún no confirmado. Por favor pulsa en el enlace recibido.',
+        'zu': 'I-imeyili ayikaqinisekiswa okwamanje. Sicela uchofoze isixhumanisi esithunyelwe.',
+        'xh': 'I-imeyile ayikaqinisekiswa okwangoku. Nceda ucofe ikhonkco elithunyelweyo.',
+        'af': 'E-pos is nog nie bevestig nie. Tik asseblief op die skakel wat gestuur is.',
+        'sn': 'Email haisati yasimbiswa. Dzvanya link yatumirwa kune email yako.',
+        'sw': 'Barua pepe haijathibitishwa bado. Tafadhali bonyeza kiungo kilichotumwa.',
+        'zh': '电子邮箱尚未确认。请点击发送到您邮箱的链接。',
+    },
+    'confirming_realtime': {
+        'en': 'Awaiting confirmation in real time...',
+        'pt': 'A aguardar confirmação em tempo real...',
+        'fr': 'En attente de confirmation en temps réel...',
+        'es': 'Esperando confirmación en tiempo real...',
+        'zu': 'Ilinde ukuqinisekiswa ngesikhathi sangempela...',
+        'xh': 'Ilinde ukuqinisekiswa ngexesha langempela...',
+        'af': 'Wag tans vir intydse bevestiging...',
+        'sn': 'Kumirira kusimbiswa munguva chaiyo...',
+        'sw': 'Inasubiri uthibitisho papo hapo...',
+        'zh': '正在实时等待确认...',
+    },
+}
+
+with open('generate_clean_app_language_provider.py', 'r', encoding='utf-8') as f:
+    code = f.read()
+
+stepper_code = '\nstepper_extra_keys = ' + repr(stepper_keys) + '\nfor k, v_map in stepper_extra_keys.items():\n    for lang in languages:\n        data[lang][k] = v_map.get(lang, v_map["en"])\n'
+
+if 'stepper_extra_keys' not in code:
+    code = code.replace('print("Parsed key counts per language:")', stepper_code + '\nprint("Parsed key counts per language:")')
+    with open('generate_clean_app_language_provider.py', 'w', encoding='utf-8') as f:
+        f.write(code)
+    print('Successfully inserted stepper keys into generate_clean_app_language_provider.py')
+else:
+    print('stepper_extra_keys already in file')

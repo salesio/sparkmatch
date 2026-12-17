@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SparkMatch | Ignite Genuine Sparks &amp; Authentic Dating</title>
+  <meta name="description" content="SparkMatch — encontros e conexões autênticas. Ignite genuine sparks and authentic dating connections worldwide.">
+  <meta property="og:site_name" content="SparkMatch">
+  <meta property="og:title" content="SparkMatch | Ignite Genuine Sparks">
+  <meta property="og:description" content="Connect with real singles looking for authentic romance, deep conversations, and memorable moments.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="../og_preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #FF4B6E 0%, #6C5CE7 100%);
+      color: #fff; text-align: center; padding: 24px;
+    }
+    .card {
+      max-width: 520px; width: 100%;
+      background: rgba(13, 13, 24, 0.35);
+      border-radius: 28px; padding: 40px 28px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+    }
+    img.logo { width: 300px; max-width: 85vw; object-fit: contain; margin-bottom: 8px; }
+    h1 { font-size: 34px; font-weight: 800; letter-spacing: -1px; margin-bottom: 10px; }
+    p.tag { font-size: 16px; line-height: 1.5; opacity: 0.92; margin-bottom: 8px; }
+    p.sub { font-size: 13px; opacity: 0.75; margin-bottom: 28px; }
+    .btn {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      width: 100%; padding: 16px; margin: 10px 0; border-radius: 30px;
+      font-size: 16px; font-weight: 700; text-decoration: none;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: #fff; color: #FF4B6E; box-shadow: 0 10px 24px rgba(0,0,0,.25); }
+    .btn-dark { background: rgba(0,0,0,.45); color: #fff; border: 1px solid rgba(255,255,255,.35); }
+    .btn-recommended { outline: 2px solid #00E676; outline-offset: 2px; }
+    .badge-rec {
+      font-size: 11px; font-weight: 800; background: #00E676; color: #06281a;
+      border-radius: 999px; padding: 2px 8px;
+    }
+    footer { margin-top: 22px; font-size: 12px; opacity: 0.7; }
+    footer a { color: #fff; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <img class="logo" src="../app_logo_horizontal.png"
+         onerror="this.onerror=function(){this.src='../assets/images/app_logo_horizontal.png';}; this.src='../assets/assets/images/app_logo_horizontal.png';"
+         alt="SparkMatch">
+    <h1>SparkMatch</h1>
+    <p class="tag">Ignite genuine sparks ✨<br>Encontros e conexões autênticas em todo o mundo.</p>
+    <p class="sub">Grátis para começar · Free to start · 18+</p>
+
+    <a id="btnPlay" class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.damatch.da_match">
+      ▶ &nbsp;Baixar no Google Play
+    </a>
+    <a id="btnIos" class="btn btn-dark" href="https://apps.apple.com/app/sparkmatch">
+      🍎 &nbsp;Baixar na App Store
+    </a>
+    <a id="btnWeb" class="btn btn-dark" href="/">
+      🌍 &nbsp;Abrir a versão Web
+    </a>
+
+    <footer>
+      Ao continuar, aceitas os Termos e a Política de Privacidade do SparkMatch.<br>
+      <a href="/">sparkmatch.app</a>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      // Preserve campaign params (WhatsApp/Facebook/TikTok/Google links all
+      // land here with utm_*): forward them to the store/web destinations
+      // so attribution survives the click. Play uses the `referrer` param.
+      var params = new URLSearchParams(window.location.search);
+      var utm = [];
+      ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function (k) {
+        if (params.has(k)) utm.push(k + '=' + encodeURIComponent(params.get(k)));
+      });
+      var qs = utm.join('&');
+
+      var play = document.getElementById('btnPlay');
+      var ios = document.getElementById('btnIos');
+      var web = document.getElementById('btnWeb');
+      if (qs) {
+        play.href += (play.href.indexOf('?') === -1 ? '?' : '&') + 'referrer=' + encodeURIComponent(qs);
+        ios.href += (ios.href.indexOf('?') === -1 ? '?' : '&') + qs;
+        web.href += '?' + qs;
+      }
+
+      // Highlight the store button matching the visitor's platform.
+      var ua = navigator.userAgent || '';
+      var isAndroid = /Android/i.test(ua);
+      var isIos = /iPhone|iPad|iPod/i.test(ua);
+      if (isAndroid) {
+        play.classList.add('btn-recommended');
+        play.insertAdjacentHTML('beforeend', '<span class="badge-rec">RECOMENDADO</span>');
+      } else if (isIos) {
+        ios.classList.add('btn-recommended');
+        ios.insertAdjacentHTML('beforeend', '<span class="badge-rec">RECOMENDADO</span>');
+      } else {
+        web.classList.add('btn-recommended');
+        web.insertAdjacentHTML('beforeend', '<span class="badge-rec">RECOMENDADO</span>');
+      }
+    })();
+  </script>
+</body>
+</html>
