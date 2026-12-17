@@ -13,10 +13,11 @@ workflows:
     scripts:
       - name: Get Flutter packages
         script: |
-          flutter packages pub get
-      - name: Install pods
-        script: |
-          cd ios && pod install
+          flutter pub get
+      # NOTE: do NOT run `pod install` manually here. On current Flutter,
+      # ios/Flutter/Generated.xcconfig is produced during the build, and
+      # `flutter build ios` runs CocoaPods itself. A manual pod install
+      # step fails with "Generated.xcconfig must exist".
       - name: Build iOS (unsigned, device)
         script: |
           flutter build ios --release --no-codesign
